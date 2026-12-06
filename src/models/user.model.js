@@ -44,6 +44,6 @@ userSchema.method.comparePassword = function (candidatePassword){
  * user. comparePassword{'plaintextpassword'}, then(isMatch => {});
  */
 
-const User = mongoose.model("user", userSchema);
+const userModel = mongoose.model("user", userSchema);
 
-export default User
+export default userModel

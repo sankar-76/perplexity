@@ -15,6 +15,6 @@ const chatSchema = new mongoose.Schema({
 },{ timestamps: true}
 );
 
-const Chat = mongoose.model('chat', chatSchema);
+const chatModel = mongoose.model('chat', chatSchema);
 
-export default Chat
+export default chatModel
