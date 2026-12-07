@@ -1,6 +1,8 @@
 import mongoose, { mongo } from "mongoose";
 import hcrypt from "bcryptjs";
-import { verify } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
+
+const { verify } = jwt;
 
 const userSchema = new mongoose.Schema(
    {
