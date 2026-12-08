@@ -1,12 +1,12 @@
 import mongoose, { mongo } from "mongoose";
-import hcrypt from "bcryptjs";
+import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
-const { verify } = jwt;
+// const { verify } = jwt;
 
 const userSchema = new mongoose.Schema(
    {
-      Username:{
+      username:{
          type:String,
          required:true,
          trim:true,
@@ -32,10 +32,10 @@ const userSchema = new mongoose.Schema(
    {timestamps:true}
 );
 
-userSchema.pre('save', async function (next) {
-   if (!this.isModified("password")) return next();
+userSchema.pre('save', async function () {
+   if (!this.isModified("password")) return ;
    this.password = await bcrypt.hash(this.password, 10);
-   next();
+   
 });
 
 userSchema.method.comparePassword = function (candidatePassword){

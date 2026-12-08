@@ -13,6 +13,6 @@ const authRouter = Router();
 */
 
 
-authRouter.post("register", registerValidater, register);
+authRouter.post("/register", registerValidater, register);
 
 export default authRouter;
